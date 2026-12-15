@@ -1,0 +1,3 @@
+Bu klasöre kurum logonuzu "logo.png" adıyla koyun.
+Sunum, logoyu otomatik olarak buradan okur ve slaytların üst köşesine yerleştirir.
+(Farklı bir dosya adı kullanmak isterseniz dosya adını bana iletmeniz yeterli.)

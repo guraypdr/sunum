@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Öneri 3 · Renkli &amp; Enerjik — YKS Bilgilendirme Semineri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F2; --ink:#1B1F3B; --muted:#5C6280; --coral:#FF5A5F; --teal:#12B5A5; --yellow:#FFC53D; --purple:#7C5CFF;
+  --r:18px; --hard:6px 6px 0 var(--ink);
+  --c1:#FF5A5F; --c2:#7C5CFF; --c3:#FFC53D; --c4:#12B5A5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(27,31,59,.13) 1.5px,transparent 1.5px);background-size:24px 24px}
+.shape{position:absolute;border-radius:50%}
+.s1{width:40vmax;height:40vmax;right:-14vmax;top:-20vmax;background:var(--teal);opacity:.9}
+.s2{width:34vmax;height:34vmax;left:-14vmax;bottom:-16vmax;background:var(--yellow);opacity:.85}
+.s3{width:16vmax;height:16vmax;left:44vw;top:-9vmax;border:3px solid var(--ink);background:var(--coral);animation:bob 6s ease-in-out infinite}
+.s4{width:9vmax;height:9vmax;right:6vw;top:34vh;border:3px solid var(--ink);background:#fff;animation:bob 5s ease-in-out infinite reverse}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(6deg)}}
+
+/* ---------- deck ---------- */
+#deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(14px,2.5vw,32px) clamp(16px,4vw,56px) clamp(76px,9vh,92px);overflow:auto;opacity:0;visibility:hidden;transform:translateX(70px) rotate(-1.2deg);transition:opacity .45s ease,transform .65s cubic-bezier(.2,.7,.2,1),visibility 0s .65s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.slide.before{transform:translateX(-70px) rotate(1.2deg)}
+.notes{display:none}
+.rv{opacity:0}
+.slide.active .rv{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--i,0)*.1s + .12s)}
+@keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.94)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.shape{animation:none!important}.rv{opacity:1!important}}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(10px,2.5vh,24px)}
+.logo{height:clamp(44px,6vh,62px);display:flex;align-items:center}
+.logo img{height:100%;width:auto;max-width:36vw;object-fit:contain;background:#fff;padding:5px 12px;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.logo .ph{display:none;height:100%;padding:0 16px;border:3px dashed #B4B8CC;border-radius:14px;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#7A7F99;letter-spacing:.04em;white-space:nowrap}
+.logo.no-img .ph{display:flex}
+.logo.no-img img{display:none}
+.tag{font-size:clamp(11px,1.2vw,13px);font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;white-space:nowrap}
+
+/* ---------- typography ---------- */
+h1{font-size:clamp(40px,7vw,96px);line-height:1.04;letter-spacing:-.02em;font-weight:900}
+h2{font-size:clamp(28px,4.2vw,54px);letter-spacing:-.02em;line-height:1.1;font-weight:900}
+mark{background:linear-gradient(transparent 56%,var(--yellow) 56%);color:inherit;padding:0 2px;border-radius:2px}
+.sub{color:var(--muted);font-size:clamp(14px,1.7vw,21px);margin-top:8px;font-weight:700}
+.sub b{color:var(--coral)}
+.sticker{display:inline-block;background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(12px,1.4vw,15px);letter-spacing:.08em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);margin-bottom:16px}
+.body{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- cover ---------- */
+.cover .body{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:24px}
+.lead{margin-top:14px;font-size:clamp(16px,2.2vw,26px);color:var(--muted);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:clamp(22px,4vh,44px)}
+.meta-card{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 18px;box-shadow:var(--hard);display:flex;align-items:center;gap:12px;transform:rotate(-1.5deg)}
+.meta-card.alt{transform:rotate(1.5deg);background:var(--yellow)}
+.meta-card .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+.meta-card.alt .ico{background:#fff;color:var(--ink)}
+.meta-card small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:900}
+.meta-card b{font-size:clamp(14px,1.5vw,17px);font-weight:900}
+.cover-art{position:relative;aspect-ratio:1;width:min(100%,50vh);margin-inline:auto}
+.ball{position:absolute;inset:18%;border-radius:50%;background:var(--purple);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:grid;place-items:center;color:#fff;font-weight:900;font-size:clamp(40px,7vw,90px);letter-spacing:-.03em;animation:bob 6s ease-in-out infinite}
+.tag-chip{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:900;font-size:clamp(14px,1.5vw,18px);box-shadow:5px 5px 0 var(--ink);animation:bob 5s ease-in-out infinite}
+.t1{top:4%;left:6%;background:var(--coral);color:#fff;transform:rotate(-6deg)}
+.t2{right:0;top:38%;background:var(--teal);color:#fff;transform:rotate(5deg);animation-delay:-1.8s}
+.t3{left:8%;bottom:4%;background:var(--yellow);transform:rotate(-4deg);animation-delay:-3.4s}
+
+/* ---------- contents ---------- */
+.toc{margin-top:clamp(14px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;align-content:start}
+.toc button{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:clamp(8px,1.5vh,14px) 14px;font-weight:800;font-size:clamp(13px,1.4vw,17px);box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.toc button span{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:var(--tc);color:#fff;font-size:13px;font-weight:900;border:2px solid var(--ink);transition:.2s}
+.toc button:nth-child(4n+1){--tc:var(--coral)}.toc button:nth-child(4n+2){--tc:var(--teal)}.toc button:nth-child(4n+3){--tc:var(--purple)}.toc button:nth-child(4n){--tc:var(--yellow);color:var(--ink)}
+.toc button:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink);background:#FFF4D6}
+
+/* ---------- definition ---------- */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,64px);align-items:center;flex:1}
+.big{font-size:clamp(18px,2.3vw,32px);line-height:1.55;font-weight:700;color:#2A2F4F;margin-top:16px}
+.big b{color:var(--ink);font-weight:900}
+.big mark{background:linear-gradient(transparent 58%,rgba(255,197,61,.9) 58%)}
+.stack{display:grid;gap:16px;justify-items:center}
+.badge{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 26px;font-weight:900;font-size:clamp(16px,2vw,24px);box-shadow:var(--hard)}
+.badge.b1{background:var(--purple);color:#fff;transform:rotate(-3deg)}
+.badge.b2{background:var(--teal);color:#fff;transform:rotate(2deg)}
+.badge.b3{background:var(--coral);color:#fff;transform:rotate(-1.5deg)}
+.badge small{display:block;font-size:.5em;font-weight:800;opacity:.85;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- cards ---------- */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,28px);margin-top:clamp(16px,4vh,40px)}
+.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:0 clamp(16px,3vh,30px) clamp(16px,3vh,28px);box-shadow:var(--hard);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:nth-child(odd){transform:rotate(-1deg)}
+.card:nth-child(even){transform:rotate(1deg)}
+.card:hover{transform:translate(-4px,-4px) rotate(0);box-shadow:10px 10px 0 var(--ink)}
+.card .band{height:14px;background:var(--cc);border-bottom:3px solid var(--ink);margin:0 calc(clamp(16px,3vh,30px) * -1)}
+.card .k{display:inline-block;margin-top:16px;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#F1F2F8;padding:4px 10px;border-radius:8px}
+.card h3{font-size:clamp(32px,4.8vw,68px);font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--cc);-webkit-text-stroke:2px var(--ink);margin-top:6px}
+.card p{color:var(--muted);font-weight:800;font-size:clamp(13px,1.4vw,18px);margin-top:6px}
+
+/* ---------- bullets ---------- */
+.bullets{list-style:none;display:grid;gap:clamp(12px,2.2vh,20px);margin-top:clamp(16px,3vh,30px)}
+.bullets li{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:clamp(10px,2vh,18px) 18px;font-size:clamp(15px,1.9vw,24px);line-height:1.4;font-weight:700;box-shadow:var(--hard)}
+.bullets li:nth-child(odd){transform:rotate(-.6deg)}
+.bullets li:nth-child(even){transform:rotate(.6deg)}
+.bullets .chk{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;border:2px solid var(--ink);background:var(--tc)}
+.bullets b{font-weight:900}
+.banner{background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:clamp(18px,3vh,34px);display:flex;flex-direction:column;justify-content:center;gap:4px;box-shadow:var(--hard);transform:rotate(1.5deg)}
+.banner b{font-size:clamp(60px,9vw,130px);line-height:.9;font-weight:900;-webkit-text-stroke:2px var(--ink)}
+.banner span{font-weight:900;font-size:clamp(16px,1.8vw,24px)}
+.banner small{font-weight:800;opacity:.95;font-size:clamp(13px,1.3vw,16px)}
+
+/* ---------- distribution ---------- */
+.dist{display:grid;grid-template-columns:1fr .9fr;gap:clamp(16px,3vw,40px);margin-top:clamp(12px,3vh,24px);align-items:center}
+.cols{display:flex;align-items:flex-end;gap:clamp(10px,2vw,22px);height:clamp(180px,32vh,320px);padding:0 6px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center}
+.col b{font-size:clamp(20px,3vw,40px);font-weight:900;color:var(--tc,var(--cc))}
+.col i{width:100%;height:var(--h);background:var(--cc);border:3px solid var(--ink);border-radius:14px 14px 6px 6px;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.7,.2,1) .25s;box-shadow:5px 5px 0 var(--ink)}
+.slide.active .col i{transform:scaleY(1)}
+.col span{font-weight:900;font-size:clamp(11px,1.3vw,15px);line-height:1.2}
+.subs{display:grid;gap:12px}
+.sub-card{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+.sub-card h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:clamp(12px,1.3vw,15px);font-weight:800;background:#fff}
+.chips b{margin-left:6px;color:var(--coral);font-weight:900}
+.chips span:nth-child(1){background:#FFE1E2}.chips span:nth-child(2){background:#D9F6F3}.chips span:nth-child(3){background:#E9E2FF}.chips span:nth-child(4){background:#FFF0C2}
+.chip{display:flex;align-items:center;gap:10px;background:var(--yellow);border:3px solid var(--ink);border-radius:16px;padding:10px 16px;font-weight:900;font-size:clamp(13px,1.4vw,17px);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg)}
+
+/* ---------- hud ---------- */
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 clamp(16px,4vw,56px) max(12px,env(safe-area-inset-bottom))}
+.progress{height:8px;background:rgba(27,31,59,.12);border-radius:8px;overflow:hidden;margin-bottom:10px;border:2px solid var(--ink)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--yellow),var(--teal));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hud-group{display:flex;gap:8px;align-items:center}
+.hud-btn{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;font-weight:900;font-size:13px;color:var(--ink);transition:.2s;box-shadow:3px 3px 0 var(--ink)}
+.hud-btn:hover,.hud-btn.on{background:var(--yellow);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.hud-label{font-size:12px;font-weight:900;color:#8A8FA8;letter-spacing:.08em;text-transform:uppercase;margin-left:6px}
+.pager{display:flex;align-items:center;gap:10px}
+.pager button{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:22px;line-height:1;display:grid;place-items:center;font-weight:900;box-shadow:3px 3px 0 var(--ink);transition:.2s}
+.pager button:hover{background:var(--coral);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+#counter{font-weight:900;font-size:14px;min-width:56px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.notes-panel{position:fixed;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:76px;z-index:19;background:#fff;border:3px solid var(--ink);color:var(--ink);border-radius:16px;padding:14px 20px;box-shadow:var(--hard);transform:translateY(16px) rotate(-.5deg);opacity:0;pointer-events:none;transition:.3s}
+.notes-panel.show{transform:none;opacity:1;pointer-events:auto}
+.notes-panel b{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 10px;border-radius:8px;margin-bottom:8px}
+.notes-panel p{font-size:clamp(14px,1.5vw,17px);line-height:1.5;font-weight:700}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-20px);z-index:30;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:4px 4px 0 var(--yellow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.toc{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .s4{display:none}
+  .s3{left:auto;right:-5vmax;top:-7vmax}
+  .cover .body{grid-template-columns:1fr}
+  .cover-art{display:none}
+  .split,.dist{grid-template-columns:1fr}
+  .stack{grid-auto-flow:column;grid-template-columns:none;justify-content:start;gap:10px}
+  .badge{padding:8px 14px;font-size:14px}
+  .cards3{grid-template-columns:1fr;gap:12px}
+  .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
+  .card .band{display:none}
+  .card .k{margin-top:0}
+  .card h3{font-size:34px;margin:0}
+  .card p{margin:0}
+  .hud-btn span,.hud-label{display:none}
+  .tag{display:none}
+  .cols{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span></div>
+
+<main id="deck">
+
+  <!-- 1 · KAPAK -->
+  <section class="slide cover active">
+    <header class="top">
+      <div class="logo no-img"><img src="../logo/logo.png" alt="Kurum logosu" onerror="this.parentElement.classList.add('no-img')" onload="this.parentElement.classList.remove('no-img')"><span class="ph">◻ Kurum Logosu</span></div>
+      <span class="tag">Seminer · 2026</span>
+    </header>
+    <div class="body">
+      <div>
+        <span class="sticker rv" style="--i:0">Seminer</span>
+        <h1 class="rv" style="--i:1">YKS Bilgilendirme <mark>Semineri</mark></h1>
+        <p class="lead rv" style="--i:2">Yükseköğretim Kurumları Sınavı</p>
+        <div class="meta rv" style="--i:3">
+          <div class="meta-card"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><small>Tarih</small><b>15 Aralık 2026</b></div></div>
+          <div class="meta-card alt"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><small>Anlatıcı</small><b>Güray Sevimli</b></div></div>
+        </div>
+      </div>
+      <div class="cover-art rv" style="--i:2" aria-hidden="true">
+        <div class="ball">YKS</div>
+        <span class="tag-chip t1">TYT</span><span class="tag-chip t2">AYT</span><span class="tag-chip t3">YDT</span>
+      </div>
+    </div>
+    <aside class="notes"><p>Bu sayfa kapak sayfası olacak.</p></aside>
+  </section>
+
+  <!-- 2 · İÇİNDEKİLER -->
+  <section class="slide">
+    <header class="top">
+      <div class="logo no-img"><img src="../logo/logo.png" alt="Kurum logosu" onerror="this.parentElement.classList.add('no-img')" onload="this.parentElement.classList.remove('no-img')"><span class="ph">◻ Kurum Logosu</span></div>
+      <span class="tag">İçindekiler</span>
+    </header>
+    <div class="body">
+      <h2 class="rv" style="--i:0"><mark>İçindekiler</mark></h2>
+      <p class="sub rv" style="--i:1">Bir konuya tıklayarak doğrudan o slayta gidebilirsiniz.</p>
+      <div class="toc">
+        <button class="rv" style="--i:2" data-go="2"><span>01</span>YKS Nedir?</button>
+        <button class="rv" style="--i:2" data-go=""><span>02</span>YKS'ye Girmek Zorunlu Mu?</button>
+        <button class="rv" style="--i:3" data-go=""><span>03</span>Merkezi Yerleştirme</button>
+        <button class="rv" style="--i:3" data-go=""><span>04</span>Özel Yetenek Sınavıyla Yerleştirme</button>
+        <button class="rv" style="--i:4" data-go="3"><span>05</span>YKS Nasıl Bir Sınav?</button>
+        <button class="rv" style="--i:4" data-go="4"><span>06</span>Temel Yeterlilik Testi (TYT)</button>
+        <button class="rv" style="--i:5" data-go="5"><span>07</span>TYT Soru Dağılımı</button>
+        <button class="rv" style="--i:5" data-go=""><span>08</span>TYT Sınavının İçeriği Nasıl?</button>
+        <button class="rv" style="--i:6" data-go=""><span>09</span>TYT Sınavı Önemli Mi?</button>
+        <button class="rv" style="--i:6" data-go=""><span>10</span>Alan Yeterlilik Testi (AYT)</button>
+        <button class="rv" style="--i:7" data-go=""><span>11</span>AYT Soru Dağılımı</button>
+      </div>
+    </div>
+    <aside class="notes"><p>Bu slaytta anlatıcı notu yok.</p></aside>
+  </section>
+
+  <!-- 3 · YKS NEDİR -->
+  <section class="slide">
+    <header class="top">
+      <div class="logo no-img"><img src="../logo/logo.png" alt="Kurum logosu" onerror="this.parentElement.classList.add('no-img')" onload="this.parentElement.classList.remove('no-img')"><span class="ph">◻ Kurum Logosu</span></div>
+      <span class="tag">01 · YKS Nedir?</span>
+    </header>
+    <div class="body split">
+      <div>
+        <span class="sticker rv" style="--i:0">01</span>
+        <h2 class="rv" style="--i:1">YKS Nedir?</h2>
+        <p class="big rv" style="--i:2"><b>Yükseköğretim Kurumları Sınavı (YKS)</b>, Türkiye'de üniversitelerin <mark>ön lisans ve lisans</mark> programlarına öğrenci yerleştirmek amacıyla <b>Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)</b> tarafından gerçekleştirilen <mark>merkezi sınavdır</mark>.</p>
+      </div>
+      <div class="stack">
+        <span class="badge b1 rv" style="--i:3">ÖSYM</span>
+        <span class="badge b2 rv" style="--i:4">Ön Lisans</span>
+        <span class="badge b3 rv" style="--i:5">Lisans</span>
+      </div>
+    </div>
+    <aside class="notes"><p>YKS'nin temel amacı: Yükseköğretim programlarına merkezi öğrenci yerleştirmesi yapmaktır.</p></aside>
+  </section>
+
+  <!-- 4 · YKS NASIL BİR SINAV -->
+  <section class="slide">
+    <header class="top">
+      <div class="logo no-img"><img src="../logo/logo.png" alt="Kurum logosu" onerror="this.parentElement.classList.add('no-img')" onload="this.parentElement.classList.remove('no-img')"><span class="ph">◻ Kurum Logosu</span></div>
+      <span class="tag">05 · YKS Nasıl Bir Sınav?</span>
+    </header>
+    <div class="body">
+      <h2 class="rv" style="--i:0">YKS Nasıl Bir Sınav?</h2>
+      <p class="sub rv" style="--i:1">Yükseköğretim Kurumları Sınavı (YKS), 2 günde yapılan toplam <b>3 oturumdan</b> oluşan bir sınavdır.</p>
+      <div class="cards3">
+        <article class="card rv" style="--i:2;--cc:var(--c1)"><div class="band"></div><span class="k">1. Oturum</span><h3>TYT</h3><p>Temel Yeterlilik Testi</p></article>
+        <article class="card rv" style="--i:3;--cc:var(--c2)"><div class="band"></div><span class="k">2. Oturum</span><h3>AYT</h3><p>Alan Yeterlilik Testleri</p></article>
+        <article class="card rv" style="--i:4;--cc:var(--c3)"><div class="band"></div><span class="k">3. Oturum</span><h3>YDT</h3><p>Yabancı Dil Testi</p></article>
+      </div>
+    </div>
+    <aside class="notes"><p>Öğrenciler, hedefledikleri yükseköğretim programlarına göre bu oturumlara katılırlar. Bunu da birazdan konuşacağız.</p></aside>
+  </section>
+
+  <!-- 5 · TYT -->
+  <section class="slide">
+    <header class="top">
+      <div class="logo no-img"><img src="../logo/logo.png" alt="Kurum logosu" onerror="this.parentElement.classList.add('no-img')" onload="this.parentElement.classList.remove('no-img')"><span class="ph">◻ Kurum Logosu</span></div>
+      <span class="tag">06 · Temel Yeterlilik Testi</span>
+    </header>
+    <div class="body split">
+      <div>
+        <span class="sticker rv" style="--i:0">06</span>
+        <h2 class="rv" style="--i:1">Temel Yeterlilik Testi (TYT)</h2>
+        <ul class="bullets">
+          <li class="rv" style="--i:2;--tc:var(--coral)"><span class="chk">✓</span><div><b>YKS'nin birinci oturumudur.</b> Genellikle Cumartesi sabah yapılır.</div></li>
+          <li class="rv" style="--i:3;--tc:var(--teal)"><span class="chk">✓</span><div>Bütün adaylar için <b>temel yeterlilikleri ölçmeyi</b> amaçlar.</div></li>
+          <li class="rv" style="--i:4;--tc:var(--purple)"><span class="chk">✓</span><div><b>Bütün adayların girmesi zorunludur.</b> Tüm puan türlerini etkilemektedir.</div></li>
+        </ul>
+      </div>
+      <div class="banner rv" style="--i:5"><b>1.</b><span>oturum</span><small>Bütün adaylar için zorunlu · Tüm puan türlerini etkiler</small></div>
+    </div>
+    <aside class="notes"><p>Bu slaytta anlatıcı notu yok.</p></aside>
+  </section>
+
+  <!-- 6 · TYT SORU DAĞILIMI -->
+  <section class="slide">
+    <header class="top">
+      <div class="logo no-img"><img src="../logo/logo.png" alt="Kurum logosu" onerror="this.parentElement.classList.add('no-img')" onload="this.parentElement.classList.remove('no-img')"><span class="ph">◻ Kurum Logosu</span></div>
+      <span class="tag">07 · TYT Soru Dağılımı</span>
+    </header>
+    <div class="body">
+      <h2 class="rv" style="--i:0">TYT <mark>Soru Dağılımı</mark></h2>
+      <div class="dist">
+        <div class="cols">
+          <div class="col rv" style="--i:1;--h:100%;--cc:var(--c1)"><b data-count="40">0</b><i></i><span>Türkçe</span></div>
+          <div class="col rv" style="--i:2;--h:100%;--cc:var(--c2)"><b data-count="40">0</b><i></i><span>Temel Matematik</span></div>
+          <div class="col rv" style="--i:3;--h:50%;--cc:var(--c3);--tc:#C98A00"><b data-count="20">0</b><i></i><span>Sosyal Bilimler</span></div>
+          <div class="col rv" style="--i:4;--h:50%;--cc:var(--c4)"><b data-count="20">0</b><i></i><span>Fen Bilimleri</span></div>
+        </div>
+        <div class="subs">
+          <div class="sub-card rv" style="--i:3"><h4>Sosyal Bilimler testi</h4><div class="chips"><span>Tarih<b>5</b></span><span>Coğrafya<b>5</b></span><span>Felsefe<b>5</b></span><span>Din Kültürü ve Ahlak Bilgisi<b>5</b></span></div></div>
+          <div class="sub-card rv" style="--i:4"><h4>Fen Bilimleri testi</h4><div class="chips"><span>Fizik<b>7</b></span><span>Kimya<b>7</b></span><span>Biyoloji<b>6</b></span></div></div>
+          <div class="chip rv" style="--i:5"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Sınav süresi: 165 dakika</div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><p>TYT testindeki bütün testler tüm puan türlerini etkilemektedir.</p></aside>
+  </section>
+
+</main>
+
+<nav class="hud" aria-label="Sunum kontrolleri">
+  <div class="progress"><i id="progress"></i></div>
+  <div class="hud-row">
+    <div class="hud-group">
+      <button id="btn-notes" class="hud-btn" title="Anlatıcı notlarını göster/gizle (N)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span>Anlatıcı notu</span></button>
+      <button id="btn-fs" class="hud-btn" title="Tam ekran (F)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Tam ekran</span></button>
+      <span class="hud-label">Öneri 3 · Renkli &amp; Enerjik</span>
+    </div>
+    <div class="pager">
+      <button id="prev" aria-label="Önceki slayt">‹</button>
+      <span id="counter">1 / 6</span>
+      <button id="next" aria-label="Sonraki slayt">›</button>
+    </div>
+  </div>
+</nav>
+<div id="notes" class="notes-panel" role="status"><b>Anlatıcı notu</b><p id="notes-text"></p></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  const panel=document.getElementById('notes');
+  const notesText=document.getElementById('notes-text');
+  const toast=document.getElementById('toast');
+  const btnNotes=document.getElementById('btn-notes');
+  let i=0,toastTimer;
+
+  function countUp(slide){
+    slide.querySelectorAll('[data-count]').forEach(el=>{
+      const target=+el.dataset.count,dur=1100,t0=performance.now();
+      el.textContent='0';
+      const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    });
+  }
+  function go(n){
+    n=Math.max(0,Math.min(slides.length-1,n));i=n;
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===n);s.classList.toggle('before',k<n);s.classList.toggle('after',k>n);});
+    counter.textContent=(n+1)+' / '+slides.length;
+    progress.style.width=((n+1)/slides.length*100)+'%';
+    const note=slides[n].querySelector('.notes');
+    notesText.innerHTML=note?note.innerHTML:'';
+    countUp(slides[n]);
+    slides[n].scrollTop=0;
+  }
+  const next=()=>go(i+1),prev=()=>go(i-1);
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  btnNotes.onclick=()=>{panel.classList.toggle('show');btnNotes.classList.toggle('on');};
+  document.getElementById('btn-fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});};
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+    const t=b.dataset.go;
+    if(t===''){toast.textContent='Bu konu, seçtiğiniz tasarımla tam sürümde hazırlanacak.';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
+    else go(+t);
+  });
+  document.addEventListener('keydown',e=>{
+    const k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'&&e.target===document.body){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
+    else if(k==='Home'){go(0);}else if(k==='End'){go(slides.length-1);}
+    else if(k.toLowerCase()==='n'){btnNotes.click();}
+    else if(k.toLowerCase()==='f'){document.getElementById('btn-fs').click();}
+  });
+  let x0=null,y0=null;
+  deck.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  deck.addEventListener('touchend',e=>{
+    if(x0===null)return;
+    const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?next():prev();}
+    x0=null;
+  },{passive:true});
+  const h=parseInt(location.hash.slice(1),10);
+  go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
